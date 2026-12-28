@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { ViewMode, ShotStatus, Priority } from '../types';
+import { nextShotSelection } from '../utils/shotNavigation';
 
 type ThemeMode = 'dark' | 'light';
 
@@ -28,6 +29,7 @@ interface UIStore {
   viewMode: ViewMode;
   selectedShotIds: string[];
   activeShotId: string | null;
+  activeShotRequest: number;
   isSidebarOpen: boolean;
   isTimelineOpen: boolean;
   isPresentationMode: boolean;
@@ -62,6 +64,7 @@ export const useUIStore = create<UIStore>((set) => ({
   viewMode: 'grid',
   selectedShotIds: [],
   activeShotId: null,
+  activeShotRequest: 0,
   isSidebarOpen: true,
   isTimelineOpen: true,
   isPresentationMode: false,
@@ -82,7 +85,7 @@ export const useUIStore = create<UIStore>((set) => ({
         ? s.selectedShotIds.filter((sid) => sid !== id)
         : [...s.selectedShotIds, id],
     })),
-  setActiveShot: (id) => set({ activeShotId: id }),
+  setActiveShot: (id) => set((s) => nextShotSelection(s.activeShotRequest, id)),
   toggleSidebar: () => set((s) => ({ isSidebarOpen: !s.isSidebarOpen })),
   toggleTimeline: () => set((s) => ({ isTimelineOpen: !s.isTimelineOpen })),
   setPresentationMode: (on) => set({ isPresentationMode: on }),

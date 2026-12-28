@@ -161,6 +161,7 @@ export interface UIState {
   viewMode: ViewMode;
   selectedShotIds: string[];
   activeShotId: string | null;
+  activeShotRequest: number;
   isSidebarOpen: boolean;
   isTimelineOpen: boolean;
   isPresentationMode: boolean;

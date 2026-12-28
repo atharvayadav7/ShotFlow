@@ -101,6 +101,11 @@ html.light {
     border-radius: 12px;
     transition: all 0.2s ease;
   }
+  .void-card.shot-highlight {
+    outline: 2px solid var(--color-accent-blue);
+    outline-offset: 2px;
+  }
+
   .void-card:hover {
     border-color: var(--color-void-border-hover);
     background-color: var(--color-void-hover);

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor,
   useSensor, useSensors, DragOverlay, defaultDropAnimationSideEffects,
@@ -14,11 +14,15 @@ import { StoryboardView } from './StoryboardView';
 import { useProjectStore } from '../../store/projectStore';
 import { useUIStore } from '../../store/uiStore';
 import { playSound } from '../../utils/sound';
+import { highlightShotCard, scrollShotCardIntoView } from '../../utils/shotNavigation';
 import type { Shot } from '../../types';
 
 export const ShotGrid = () => {
   const { shots, addShot, reorderShots, projects } = useProjectStore();
-  const { activeProjectId, selectedShotIds, setActiveShot, cardSize, viewMode } = useUIStore();
+  const {
+    activeProjectId, activeShotId, activeShotRequest, selectedShotIds,
+    setActiveShot, cardSize, viewMode,
+  } = useUIStore();
   const [draggedShot, setDraggedShot] = useState<Shot | null>(null);
 
   const project = projects.find((p) => p.id === activeProjectId);
@@ -27,6 +31,21 @@ export const ShotGrid = () => {
   const projectShots = shots
     .filter((s) => s.projectId === activeProjectId)
     .sort((a, b) => a.order - b.order);
+
+  useEffect(() => {
+    if (!activeShotId) return;
+    const card = document.getElementById(`shot-card-${activeShotId}`);
+    if (!card) return;
+
+    scrollShotCardIntoView(card);
+    const clearHighlight = highlightShotCard(card);
+
+    const timeoutId = window.setTimeout(clearHighlight, 1600);
+    return () => {
+      window.clearTimeout(timeoutId);
+      clearHighlight();
+    };
+  }, [activeShotId, activeShotRequest]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
