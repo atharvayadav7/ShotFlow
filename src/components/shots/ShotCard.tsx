@@ -11,7 +11,7 @@ import { STATUS_COLORS, PRIORITY_COLORS } from '../../types';
 import { useProjectStore } from '../../store/projectStore';
 import { playSound } from '../../utils/sound';
 import { cn } from '../../utils/cn';
-import { readMediaFiles } from '../../utils/media';
+import { readMediaFiles, withoutMedia } from '../../utils/media';
 import { toast } from 'sonner';
 
 const SHOT_TYPES: ShotType[] = [
@@ -101,9 +101,7 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
   const videoCount = shot.media.filter((m) => m.type === 'video').length;
 
   const removeMedia = (mediaId: string) => {
-    const updated = shot.media.filter((m) => m.id !== mediaId);
-    const newThumb = updated.length > 0 ? (updated[0].type === 'image' ? updated[0].data : null) : null;
-    updateShot(shot.id, { media: updated, thumbnail: newThumb });
+    updateShot(shot.id, withoutMedia(shot, mediaId));
     playSound('delete');
   };
 

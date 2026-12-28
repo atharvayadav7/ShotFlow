@@ -24,3 +24,15 @@ export const withMedia = (shot: Pick<Shot, 'media' | 'thumbnail'>, items: Media[
   media: [...shot.media, ...items.map((item, i) => ({ ...item, order: shot.media.length + i }))],
   thumbnail: shot.thumbnail || items.find((item) => item.type === 'image')?.data || null,
 });
+
+/** Keep the chosen cover unless the removed file was its last remaining picture. */
+export const withoutMedia = (shot: Pick<Shot, 'media' | 'thumbnail'>, mediaId: string): Pick<Shot, 'media' | 'thumbnail'> => {
+  const removed = shot.media.find((item) => item.id === mediaId);
+  if (!removed) return { media: shot.media, thumbnail: shot.thumbnail };
+
+  const media = shot.media.filter((item) => item.id !== mediaId);
+  const keepThumbnail = shot.thumbnail && (removed.data !== shot.thumbnail
+    || media.some((item) => item.type === 'image' && item.data === shot.thumbnail));
+  const thumbnail = keepThumbnail ? shot.thumbnail : media.find((item) => item.type === 'image')?.data ?? null;
+  return { media, thumbnail };
+};
