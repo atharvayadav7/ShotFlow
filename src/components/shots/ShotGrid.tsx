@@ -101,7 +101,7 @@ export const ShotGrid = () => {
   // STORYBOARD VIEW
   if (viewMode === 'storyboard') {
     return (
-      <div id="shot-board-container" className="flex-1 overflow-y-auto overflow-x-auto">
+      <div className="flex-1 overflow-y-auto overflow-x-auto">
         <StoryboardView shots={projectShots} aspectRatio={aspectRatio} />
         <div className="px-4 pb-4">
           <button onClick={handleAddShot} className="void-button text-xs">

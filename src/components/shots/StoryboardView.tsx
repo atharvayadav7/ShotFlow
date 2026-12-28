@@ -18,7 +18,7 @@ const getAspectClass = (ar: string) => {
 
 export const StoryboardView = ({ shots, aspectRatio }: Props) => {
   return (
-    <div className="flex gap-0 overflow-x-auto p-4 items-start">
+    <div id="shot-board-container" className="flex gap-0 overflow-x-auto p-4 items-start">
       {shots.map((shot, i) => {
         const primaryMedia = shot.media.find((m) => m.data === shot.thumbnail) || shot.media[0];
         return (
