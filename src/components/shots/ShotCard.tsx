@@ -162,7 +162,7 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
 
         {/* Hover actions */}
         <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button onClick={handleDuplicate} className="p-1 hover:bg-void-elevated rounded text-void-text-muted hover:text-void-text transition-colors" title="Duplicate (⌘D)">
+          <button onClick={handleDuplicate} className="p-1 hover:bg-void-elevated rounded text-void-text-muted hover:text-void-text transition-colors" title="Duplicate">
             <Copy size={11} />
           </button>
           <button onClick={handleDelete} className="p-1 hover:bg-void-elevated rounded text-void-text-muted hover:text-accent-red transition-colors" title="Delete">
