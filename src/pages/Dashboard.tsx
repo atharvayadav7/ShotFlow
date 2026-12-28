@@ -34,11 +34,7 @@ export const Dashboard = () => {
     toast.success('Project created');
   };
 
-  const handleOpen = async (project: Project) => {
-    setActiveProject(project.id);
-    await useProjectStore.getState().loadShots(project.id);
-    await useProjectStore.getState().loadVersions(project.id);
-  };
+  const handleOpen = (project: Project) => setActiveProject(project.id);
 
   const handleDelete = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();

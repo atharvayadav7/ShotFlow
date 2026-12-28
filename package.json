@@ -1,30 +1,29 @@
 {
-  "name": "tmp_app",
+  "name": "shotflow",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
     "@tailwindcss/vite": "^4.2.4",
-    "autoprefixer": "^10.5.0",
     "clsx": "^2.1.1",
     "dexie": "^4.4.2",
     "file-saver": "^2.0.5",
     "framer-motion": "^12.38.0",
     "html-to-image": "^1.11.13",
-    "html2canvas": "^1.4.1",
-    "idb-keyval": "^6.2.2",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.8.0",
-    "postcss": "^8.5.10",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "sonner": "^2.0.7",
@@ -39,7 +38,6 @@
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@types/uuid": "^10.0.0",
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -47,6 +45,26 @@
     "globals": "^17.5.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.2",
-    "vite": "^8.0.9"
+    "vite": "^8.0.9",
+    "vitest": "^5.1.2"
+  },
+  "description": "Shot planner for filmmakers and animators: shot cards, storyboard, timeline and presentation mode. Runs in the browser, no account.",
+  "license": "MIT",
+  "author": "Atharva Yadav",
+  "homepage": "https://github.com/atharvayadav7/ShotFlow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atharvayadav7/ShotFlow.git"
+  },
+  "keywords": [
+    "storyboard",
+    "shot-list",
+    "filmmaking",
+    "animation",
+    "pre-production",
+    "react"
+  ],
+  "engines": {
+    "node": ">=22.12"
   }
 }

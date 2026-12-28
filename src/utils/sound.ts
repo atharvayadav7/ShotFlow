@@ -1,4 +1,4 @@
-// ─── ShotFlow Pro — Futuristic Sound Engine ─────────────────────────────────
+// ─── ShotFlow sound engine ─────────────────────────────────
 // Procedural Web Audio API sounds — no external files needed
 
 let audioCtx: AudioContext | null = null;

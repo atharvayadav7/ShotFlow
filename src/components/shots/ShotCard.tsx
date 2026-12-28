@@ -47,12 +47,11 @@ const getAspectClass = (ar: string) => {
 interface ShotCardProps {
   shot: Shot;
   isSelected: boolean;
-  onSelect: (id: string) => void;
   onOpen: (id: string) => void;
   aspectRatio?: string;
 }
 
-export const ShotCard = memo(({ shot, isSelected, onSelect: _onSelect, onOpen, aspectRatio = '16:9' }: ShotCardProps) => {
+export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }: ShotCardProps) => {
   const { updateShot, deleteShot, duplicateShot } = useProjectStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isExpanded, setIsExpanded] = useState(false);

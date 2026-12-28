@@ -13,11 +13,18 @@ import { AnimatePresence } from 'framer-motion';
 
 function App() {
   const { activeProjectId, isPresentationMode } = useUIStore();
-  const { loadProjects } = useProjectStore();
+  const { loadProjects, loadShots, loadVersions } = useProjectStore();
 
   useEffect(() => {
     loadProjects();
   }, [loadProjects]);
+
+  // Every way of opening a project (dashboard, search, import, new) ends up here.
+  useEffect(() => {
+    if (!activeProjectId) return;
+    loadShots(activeProjectId);
+    loadVersions(activeProjectId);
+  }, [activeProjectId, loadShots, loadVersions]);
 
   useKeyboard();
 

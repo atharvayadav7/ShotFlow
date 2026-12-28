@@ -17,10 +17,16 @@ interface CommandItem {
   shortcut?: string;
 }
 
+/** Mounted only while open, so every opening starts with an empty search. */
 export const CommandPalette = () => {
+  const isOpen = useUIStore((s) => s.isCommandPaletteOpen);
+  return isOpen ? <Palette /> : null;
+};
+
+const Palette = () => {
   const { projects, shots, addShot } = useProjectStore();
   const {
-    isCommandPaletteOpen, setCommandPalette, activeProjectId,
+    setCommandPalette, activeProjectId,
     setActiveProject, setPresentationMode, setViewMode, setActiveShot
   } = useUIStore();
   const [query, setQuery] = useState('');
@@ -114,19 +120,10 @@ export const CommandPalette = () => {
     : commands;
 
   useEffect(() => {
-    if (isCommandPaletteOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
-  }, [isCommandPaletteOpen]);
+    inputRef.current?.focus();
+  }, []);
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
-
-  useEffect(() => {
-    if (!isCommandPaletteOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -143,9 +140,7 @@ export const CommandPalette = () => {
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [isCommandPaletteOpen, filtered, selectedIndex, setCommandPalette]);
-
-  if (!isCommandPaletteOpen) return null;
+  }, [filtered, selectedIndex, setCommandPalette]);
 
   // Group by category
   const categories = [...new Set(filtered.map((c) => c.category))];
@@ -172,7 +167,7 @@ export const CommandPalette = () => {
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setSelectedIndex(0); }}
             placeholder="Search actions, shots, projects..."
             className="flex-1 bg-transparent outline-none text-sm text-void-text placeholder:text-void-text-muted"
           />

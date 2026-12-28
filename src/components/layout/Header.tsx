@@ -42,6 +42,12 @@ export const Header = () => {
     try {
       toast.loading('Importing project...', { id: 'import' });
       const { project: proj, shots: importedShots } = await importFromJSON(file);
+      const existing = await db.projects.get(proj.id);
+      if (existing && !confirm(`"${existing.title}" already exists here. Replace it with the imported file?`)) {
+        toast.dismiss('import');
+        if (importRef.current) importRef.current.value = '';
+        return;
+      }
       await db.projects.put(proj);
       await db.shots.where('projectId').equals(proj.id).delete();
       await db.shots.bulkAdd(importedShots);
@@ -81,7 +87,7 @@ export const Header = () => {
       <header className="h-14 border-b border-void-border bg-void-surface flex items-center px-5 justify-between flex-shrink-0">
         <div className="flex items-center gap-3">
           <Film size={20} className="text-accent-blue" />
-          <span className="text-sm font-medium tracking-tight">ShotFlow Pro</span>
+          <span className="text-sm font-medium tracking-tight">ShotFlow</span>
         </div>
         <div className="flex items-center gap-2">
           <button

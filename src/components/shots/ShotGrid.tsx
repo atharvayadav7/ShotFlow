@@ -18,7 +18,7 @@ import type { Shot } from '../../types';
 
 export const ShotGrid = () => {
   const { shots, addShot, reorderShots, projects } = useProjectStore();
-  const { activeProjectId, selectedShotIds, toggleShotSelection, setActiveShot, cardSize, viewMode } = useUIStore();
+  const { activeProjectId, selectedShotIds, setActiveShot, cardSize, viewMode } = useUIStore();
   const [draggedShot, setDraggedShot] = useState<Shot | null>(null);
 
   const project = projects.find((p) => p.id === activeProjectId);
@@ -198,7 +198,6 @@ export const ShotGrid = () => {
                 key={shot.id}
                 shot={shot}
                 isSelected={selectedShotIds.includes(shot.id)}
-                onSelect={toggleShotSelection}
                 onOpen={setActiveShot}
                 aspectRatio={aspectRatio}
               />
@@ -222,7 +221,6 @@ export const ShotGrid = () => {
             <ShotCard
               shot={draggedShot}
               isSelected={false}
-              onSelect={() => {}}
               onOpen={() => {}}
               aspectRatio={aspectRatio}
             />

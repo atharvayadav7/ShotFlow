@@ -57,11 +57,6 @@ export const PresentationMode = () => {
     };
   }, [isPlaying, currentIndex, currentShot, projectShots.length, loopMode, speed]);
 
-  // Reset elapsed when shot changes
-  useEffect(() => {
-    setElapsed(0);
-  }, [currentIndex]);
-
   // Auto-hide controls
   const handleMouseMove = useCallback(() => {
     setShowControls(true);

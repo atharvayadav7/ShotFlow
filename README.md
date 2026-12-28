@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# ShotFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plan a film, an animation or a product video shot by shot. ShotFlow runs in your browser. There is no account and no server, and your projects stay on your device.
 
-Currently, two official plugins are available:
+[![CI](https://github.com/atharvayadav7/ShotFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvayadav7/ShotFlow/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Six shots of the sample project as cards, with the timeline below](docs/grid.png)
 
-## React Compiler
+## What it does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Shot cards** with reference images or video, shot type, camera movement, lens, aperture, lighting, notes, dialogue, sound and VFX.
+- **Four views** of the same project: grid, list, storyboard and timeline.
+- **Presentation mode** plays the shots with their real durations, full screen.
+- **Status and priority** for every shot, from idea to final.
+- **Version history** with up to 20 saved versions per project.
+- **Export** to PDF, CSV, PNG and an open JSON file that you can import again.
 
-## Expanding the ESLint configuration
+![Storyboard view](docs/storyboard.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Try it
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/atharvayadav7/ShotFlow.git
+cd ShotFlow
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the address that the terminal shows. To look around with something on screen, choose **Import** and open [`examples/last-light.shotflow.json`](examples/last-light.shotflow.json).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Keyboard shortcuts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+On a Mac, use Cmd instead of Ctrl.
+
+| Key | Action |
+|---|---|
+| `Ctrl K` or `/` | Search actions, shots and projects |
+| `Ctrl S` | Save a version |
+| `Ctrl N` | Add a shot (many browsers keep this one for a new window) |
+| `Ctrl P` | Present |
+| `Ctrl E` | Export as PDF |
+| `G` `L` `S` `T` | Grid, list, storyboard, timeline |
+
+## Where your data is
+
+Projects are stored in your browser's IndexedDB. Clearing the site data deletes them, and they don't move to another browser by themselves. Export a JSON file as a backup.
+
+## Known limits
+
+- One person at a time: there is no sharing and no sync.
+- Large videos make a project slow, because media is stored inside it.
+- Long notes can run past the end of a PDF page.
+- It's designed for desktop screens.
+
+## Development
+
+```bash
+npm run lint
+npm test
+npm run build
 ```
+
+Built with React, TypeScript, Vite, Tailwind CSS, Zustand and Dexie. Bug reports and pull requests are welcome. For a larger change, please open an issue first.
+
+## License
+
+[MIT](LICENSE)

@@ -1,4 +1,4 @@
-// ─── ShotFlow Pro Type System ───────────────────────────────────────────────
+// ─── ShotFlow Type System ──────────────────────────────────────────────────
 
 export type ShotType =
   | "Extreme Wide" | "Wide" | "Medium Wide" | "Medium"

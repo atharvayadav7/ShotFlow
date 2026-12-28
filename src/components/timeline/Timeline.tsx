@@ -24,8 +24,6 @@ export const Timeline = () => {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
   };
 
-  let cumulativeTime = 0;
-
   return (
     <div className="h-28 w-full bg-void-surface border-t border-void-border flex flex-col justify-center px-6 flex-shrink-0">
       {/* Labels */}
@@ -41,7 +39,6 @@ export const Timeline = () => {
       <div className="w-full h-10 bg-void-black rounded-lg border border-void-border flex overflow-hidden">
         {projectShots.map((shot) => {
           const widthPct = (shot.duration / totalDuration) * 100;
-          cumulativeTime += shot.duration;
 
           return (
             <motion.div
