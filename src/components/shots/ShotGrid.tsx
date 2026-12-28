@@ -131,7 +131,9 @@ export const ShotGrid = () => {
 
                 {/* Thumbnail */}
                 <div className={`w-20 ${getAspectClass(aspectRatio)} bg-void-elevated rounded overflow-hidden flex-shrink-0`}>
-                  {primaryMedia ? (
+                  {primaryMedia?.type === 'video' ? (
+                    <video src={primaryMedia.data} className="w-full h-full object-cover" muted preload="metadata" />
+                  ) : primaryMedia ? (
                     <img src={primaryMedia.data || shot.thumbnail || ''} alt="" className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-void-text-muted">
