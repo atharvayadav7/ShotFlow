@@ -7,6 +7,7 @@ import { useProjectStore } from '../../store/projectStore';
 import { playSound } from '../../utils/sound';
 import { readMediaFiles } from '../../utils/media';
 import { toast } from 'sonner';
+import { DurationInput } from './DurationInput';
 
 const STATUSES: ShotStatus[] = ["Idea", "In Progress", "Review", "Approved", "Final", "Rejected"];
 const SHOT_TYPES: ShotType[] = ["Extreme Wide", "Wide", "Medium Wide", "Medium", "Medium Close-up", "Close-up", "Extreme Close-up", "Insert", "POV", "Over-the-Shoulder", "Two Shot", "Aerial", "Dutch Angle"];
@@ -134,8 +135,8 @@ const ShotRow = ({ shot, index, aspectRatio, onUpdate, onDelete, onDuplicate }: 
       </select>
 
       {/* Duration */}
-      <input type="number" value={shot.duration} min={0.5} step={0.5}
-        onChange={(e) => onUpdate(shot.id, { duration: Math.max(0.5, Number(e.target.value)) })}
+      <DurationInput value={shot.duration}
+        onCommit={(duration) => onUpdate(shot.id, { duration })}
         className="void-timecode text-[10px] bg-transparent outline-none w-full text-center" />
 
       {/* Actions */}
