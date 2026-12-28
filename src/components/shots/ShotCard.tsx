@@ -110,6 +110,7 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
   return (
     <motion.div
       ref={setNodeRef}
+      id={`shot-card-${shot.id}`}
       style={style}
       layout
       className={cn(
