@@ -7,7 +7,7 @@ Plan a film, an animation or a product video shot by shot. ShotFlow runs in your
 [![CI](https://github.com/atharvayadav7/ShotFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvayadav7/ShotFlow/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![Six shots of the sample project as cards, with the timeline below](docs/grid.png)
+![A sci-fi film as shot cards: status, shot type, camera movement, lens, tags and notes, with the timeline below](docs/grid.webp)
 
 ## What it does
 
@@ -18,7 +18,19 @@ Plan a film, an animation or a product video shot by shot. ShotFlow runs in your
 - **Version history** with up to 20 saved versions per project.
 - **Export** to PDF, CSV, PNG and an open JSON file that you can import again.
 
-![Storyboard view](docs/storyboard.png)
+### Storyboard
+
+![The same shots side by side as a storyboard](docs/storyboard.webp)
+
+### Presentation
+
+![One shot of the film in presentation mode](docs/presentation.webp)
+
+### Timeline
+
+![All shots with their durations and status](docs/timeline.webp)
+
+<sub>The frames are from [Charge](https://studio.blender.org/projects/charge/) by Blender Studio, © Blender Foundation, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The shot list is our own study of the finished film. Blender is not connected with ShotFlow.</sub>
 
 ## Run it yourself
 
@@ -31,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Open the address that the terminal shows. To look around with something on screen, choose **Import** and open [`examples/last-light.shotflow.json`](examples/last-light.shotflow.json).
+Open the address that the terminal shows. To look around with something on screen, choose **Import** and open [`examples/charge.shotflow.json`](examples/charge.shotflow.json), the project in the pictures above.
 
 ## Keyboard shortcuts
 
@@ -69,4 +81,4 @@ Built with React, TypeScript, Vite, Tailwind CSS, Zustand and Dexie. Bug reports
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT license](LICENSE). The film frames in `docs` and `examples` are not: see [`examples/CREDITS.md`](examples/CREDITS.md).
