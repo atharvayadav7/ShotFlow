@@ -19,6 +19,15 @@ describe('CSV export', () => {
     expect(csvField(-5)).toBe('"-5"');
   });
 
+  it('appends the additional production fields after the existing columns', () => {
+    const filled = shot({ aperture: 'f/4', colorTone: 'Warm', dialogue: '"Ready?",\nGo', soundDesign: '=SUM(A1)', vfxNotes: 'Remove wires' });
+    const empty = shot({ aperture: '', colorTone: '', dialogue: '', soundDesign: '', vfxNotes: '' });
+    const [header, first, second] = shotsToCsv([filled, empty]).split('\r\n');
+    expect(header).toBe('"Shot #","Scene","Title","Duration (s)","Shot Type","Camera Movement","Lens","Lighting","Status","Priority","Tags","Notes","Aperture","Colour Tone","Dialogue","Sound Design","VFX Notes"');
+    expect(first.endsWith(',"f/4","Warm","""Ready?"",\nGo","\'=SUM(A1)","Remove wires"')).toBe(true);
+    expect(second.endsWith(',"","","","",""')).toBe(true);
+  });
+
   it('writes one numbered row per shot without HTML in the notes', () => {
     const lines = shotsToCsv([shot({ title: 'The "hero" shot', notes: '<b>Slow</b> push', tags: ['a', 'b'] })]).split('\r\n');
     expect(lines).toHaveLength(2);
