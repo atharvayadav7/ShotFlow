@@ -8,6 +8,7 @@ import { useProjectStore } from '../store/projectStore';
 import { useUIStore } from '../store/uiStore';
 import type { Project } from '../types';
 import { toast } from 'sonner';
+import { projectListEmptyState } from '../utils/projectListState';
 
 export const Dashboard = () => {
   const { projects, isLoading, loadProjects, createProject, deleteProject, duplicateProject } = useProjectStore();
@@ -65,6 +66,7 @@ export const Dashboard = () => {
     const d = new Date(ts);
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
+  const emptyState = projectListEmptyState(projects.length, filtered.length, searchQuery);
 
   return (
     <div className="flex-1 overflow-y-auto">
@@ -162,19 +164,33 @@ export const Dashboard = () => {
               <div key={i} className="void-card h-48 animate-pulse" />
             ))}
           </div>
-        ) : filtered.length === 0 ? (
+        ) : emptyState ? (
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <div className="w-16 h-16 rounded-2xl bg-void-elevated flex items-center justify-center mb-6">
               <Film size={28} className="text-void-text-muted" />
             </div>
-            <h2 className="text-lg font-medium text-void-text-secondary mb-2">No projects yet</h2>
-            <p className="text-void-text-muted text-sm mb-6 max-w-xs">
-              Create your first project to start building your storyboard.
-            </p>
-            <button onClick={() => setShowCreate(true)} className="void-button void-button-primary text-sm">
-              <Plus size={16} />
-              Create Project
-            </button>
+            {emptyState === 'no-results' ? (
+              <>
+                <h2 className="text-lg font-medium text-void-text-secondary mb-2">No projects found</h2>
+                <p className="text-void-text-muted text-sm mb-6 max-w-xs">
+                  No projects match your search. Try another search or clear it.
+                </p>
+                <button onClick={() => setSearchQuery('')} className="void-button text-sm">
+                  Clear search
+                </button>
+              </>
+            ) : (
+              <>
+                <h2 className="text-lg font-medium text-void-text-secondary mb-2">No projects yet</h2>
+                <p className="text-void-text-muted text-sm mb-6 max-w-xs">
+                  Create your first project to start building your storyboard.
+                </p>
+                <button onClick={() => setShowCreate(true)} className="void-button void-button-primary text-sm">
+                  <Plus size={16} />
+                  Create Project
+                </button>
+              </>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
