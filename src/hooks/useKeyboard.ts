@@ -3,6 +3,7 @@ import { useUIStore } from '../store/uiStore';
 import { useProjectStore } from '../store/projectStore';
 import { exportToPDF } from '../utils/exportUtils';
 import { toast } from 'sonner';
+import { matchesShortcutKey } from '../utils/keyboard';
 
 export const useKeyboard = () => {
   const {
@@ -22,7 +23,7 @@ export const useKeyboard = () => {
       if (isPresentationMode) return;
 
       // Command palette
-      if (ctrlOrMeta && e.key === 'k') {
+      if (ctrlOrMeta && matchesShortcutKey(e.key, e.shiftKey, 'k')) {
         e.preventDefault();
         setCommandPalette(true);
         return;
@@ -34,7 +35,7 @@ export const useKeyboard = () => {
       }
 
       // Save
-      if (ctrlOrMeta && e.key === 's') {
+      if (ctrlOrMeta && matchesShortcutKey(e.key, e.shiftKey, 's')) {
         e.preventDefault();
         if (activeProjectId) {
           saveVersion(activeProjectId, 'Manual save');
@@ -44,7 +45,7 @@ export const useKeyboard = () => {
       }
 
       // New shot
-      if (ctrlOrMeta && e.key === 'n') {
+      if (ctrlOrMeta && matchesShortcutKey(e.key, e.shiftKey, 'n')) {
         e.preventDefault();
         if (activeProjectId) {
           addShot(activeProjectId);
@@ -54,7 +55,7 @@ export const useKeyboard = () => {
       }
 
       // Present
-      if (ctrlOrMeta && e.key === 'p') {
+      if (ctrlOrMeta && matchesShortcutKey(e.key, e.shiftKey, 'p')) {
         e.preventDefault();
         if (activeProjectId) {
           const projectShots = shots.filter((s) => s.projectId === activeProjectId);
@@ -65,7 +66,7 @@ export const useKeyboard = () => {
       }
 
       // Export PDF
-      if (ctrlOrMeta && e.key === 'e') {
+      if (ctrlOrMeta && matchesShortcutKey(e.key, e.shiftKey, 'e')) {
         e.preventDefault();
         const project = projects.find((p) => p.id === activeProjectId);
         if (project) exportToPDF(project);
