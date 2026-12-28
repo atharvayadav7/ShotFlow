@@ -92,8 +92,13 @@ export const exportToPDF = async (project: Project) => {
       const primaryMedia = shot.media.find((m) => m.data === shot.thumbnail) || shot.media.find((m) => m.type === 'image');
       if (primaryMedia && primaryMedia.data && primaryMedia.data.startsWith('data:image')) {
         try {
-          const imgW = pageW - 30;
-          const imgH = imgW * 0.5625; // 16:9
+          const { width, height } = doc.getImageProperties(primaryMedia.data);
+          if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+            throw new Error('Invalid image dimensions');
+          }
+          const scale = Math.min((pageW - 30) / width, 150 / height);
+          const imgW = width * scale;
+          const imgH = height * scale;
           doc.addImage(primaryMedia.data, 'JPEG', 15, y, imgW, imgH);
           y += imgH + 6;
         } catch {
