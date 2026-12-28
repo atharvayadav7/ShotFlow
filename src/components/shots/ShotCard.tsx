@@ -11,7 +11,7 @@ import { STATUS_COLORS, PRIORITY_COLORS } from '../../types';
 import { useProjectStore } from '../../store/projectStore';
 import { playSound } from '../../utils/sound';
 import { cn } from '../../utils/cn';
-import { readMediaFiles } from '../../utils/media';
+import { readMediaFiles, supportedMediaFiles } from '../../utils/media';
 import { toast } from 'sonner';
 
 const SHOT_TYPES: ShotType[] = [
@@ -57,6 +57,7 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
   const { updateShot, addMedia, deleteShot, duplicateShot } = useProjectStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
 
   const {
     attributes,
@@ -72,18 +73,34 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
     transition,
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target;
-    const files = Array.from(input.files ?? []);
-    input.value = ''; // so that the same file can be chosen again
-    if (files.length === 0) return;
+  const addFiles = async (files: File[]) => {
+    const mediaFiles = supportedMediaFiles(files);
+    if (mediaFiles.length < files.length) {
+      toast.error('Only images and videos can be added');
+    }
+    if (mediaFiles.length === 0) return;
     try {
-      await addMedia(shot.id, await readMediaFiles(files));
+      await addMedia(shot.id, await readMediaFiles(mediaFiles));
       playSound('upload');
     } catch (err) {
       console.error(err);
       toast.error('Could not read the file');
     }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const files = Array.from(input.files ?? []);
+    input.value = ''; // so that the same file can be chosen again
+    await addFiles(files);
+  };
+
+  const handleFileDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    if (!e.dataTransfer.types.includes('Files')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+    await addFiles(Array.from(e.dataTransfer.files));
   };
 
   const handleDelete = () => {
@@ -174,6 +191,17 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
       {/* Thumbnail area */}
       <div
         className={`relative w-full ${getAspectClass(aspectRatio)} bg-void-elevated overflow-hidden cursor-pointer group/thumb`}
+        onDragOver={(e) => {
+          if (!e.dataTransfer.types.includes('Files')) return;
+          e.preventDefault();
+          setIsDragOver(true);
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsDragOver(false);
+          }
+        }}
+        onDrop={handleFileDrop}
         onClick={() => onOpen(shot.id)}
       >
         {shot.thumbnail || primaryMedia ? (
@@ -208,10 +236,11 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
 
         {/* Upload overlay on hover */}
         <div
-          className="absolute inset-0 bg-black/50 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm cursor-pointer"
+          className={`absolute inset-0 bg-black/50 ${isDragOver ? 'opacity-100' : 'opacity-0 group-hover/thumb:opacity-100'} transition-opacity flex items-center justify-center backdrop-blur-sm cursor-pointer`}
           onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
         >
           <Upload size={18} className="text-white" />
+          {isDragOver && <span className="ml-2 text-xs text-white">Drop to add media</span>}
         </div>
 
         <input

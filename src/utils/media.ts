@@ -1,5 +1,8 @@
 import type { Media, Shot } from '../types';
 
+export const supportedMediaFiles = (files: File[]): File[] =>
+  files.filter((file) => file.type.startsWith('image/') || file.type.startsWith('video/'));
+
 const readAsDataUrl = (file: File) =>
   new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
