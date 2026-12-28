@@ -2,6 +2,8 @@
 
 Plan a film, an animation or a product video shot by shot. ShotFlow runs in your browser. There is no account and no server, and your projects stay on your device.
 
+**[Try it online](https://shot-flow-snowy.vercel.app)**
+
 [![CI](https://github.com/atharvayadav7/ShotFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvayadav7/ShotFlow/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -18,7 +20,7 @@ Plan a film, an animation or a product video shot by shot. ShotFlow runs in your
 
 ![Storyboard view](docs/storyboard.png)
 
-## Try it
+## Run it yourself
 
 You need [Node.js](https://nodejs.org) 22.12 or newer.
 
