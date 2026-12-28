@@ -209,12 +209,17 @@ export const exportToImage = async (project: Project) => {
     }
     toast.loading('Rendering board image...', { id: 'img-export' });
 
-    // Wait for fonts
+    // List and storyboard shots fade in with staggered delays. Wait for the
+    // last one before measuring, ignoring paused or looping animations.
     await document.fonts.ready;
-    await new Promise((r) => setTimeout(r, 500));
+    const animations = element.getAnimations({ subtree: true })
+      .filter((animation) => animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime));
+    await Promise.allSettled(animations.map((animation) => animation.finished));
 
     const blob = await htmlToImage.toBlob(element, {
-      backgroundColor: '#000000',
+      width: element.scrollWidth,
+      height: element.scrollHeight,
+      backgroundColor: getComputedStyle(document.body).backgroundColor,
       pixelRatio: 2,
     });
 
