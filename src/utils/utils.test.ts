@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SHOT } from '../types';
 import type { Media, Shot } from '../types';
 import { csvField, shotsToCsv } from './csv';
-import { withMedia } from './media';
+import { withMedia, withoutMedia } from './media';
 import { parseProjectFile } from './projectFile';
 
 const shot = (data: Partial<Shot>): Shot => ({
@@ -72,5 +72,48 @@ describe('adding media', () => {
 
   it('keeps the thumbnail that is already set', () => {
     expect(withMedia({ media: [], thumbnail: 'x' }, [media('image', 'a')]).thumbnail).toBe('x');
+  });
+});
+
+describe('removing media', () => {
+  const media = (type: Media['type'], data: string, id = data): Media => ({
+    id, type, name: id, size: 1, data, thumbnail: '', width: 0, height: 0, order: 0, tags: [], metadata: {},
+  });
+
+  it('preserves the selected third picture when removing another picture', () => {
+    const original = { media: [media('image', 'a'), media('image', 'b'), media('image', 'c')], thumbnail: 'c' };
+    expect(withoutMedia(original, 'b')).toEqual({ media: [original.media[0], original.media[2]], thumbnail: 'c' });
+    expect(original.media).toHaveLength(3);
+  });
+
+  it('selects the first remaining picture, even when a video comes first', () => {
+    const original = { media: [media('video', 'v'), media('image', 'a'), media('image', 'b')], thumbnail: 'b' };
+    expect(withoutMedia(original, 'b')).toEqual({ media: original.media.slice(0, 2), thumbnail: 'a' });
+  });
+
+  it('clears the thumbnail when the last picture is removed', () => {
+    const original = { media: [media('video', 'v'), media('image', 'a')], thumbnail: 'a' };
+    expect(withoutMedia(original, 'a')).toEqual({ media: [original.media[0]], thumbnail: null });
+  });
+
+  it('keeps a selected image when an identical picture still exists', () => {
+    const original = { media: [media('video', 'v'), media('image', 'chosen', 'a'), media('image', 'chosen', 'b')], thumbnail: 'chosen' };
+    expect(withoutMedia(original, 'a').thumbnail).toBe('chosen');
+  });
+
+  it('preserves an existing independent imported thumbnail and ignores an unknown id', () => {
+    const original = { media: [media('image', 'a'), media('image', 'b')], thumbnail: 'imported' };
+    expect(withoutMedia(original, 'b').thumbnail).toBe('imported');
+    expect(withoutMedia(original, 'missing')).toEqual(original);
+  });
+
+  it('uses the first remaining picture when no thumbnail was chosen', () => {
+    const original = { media: [media('video', 'v'), media('image', 'a'), media('image', 'b')], thumbnail: null };
+    expect(withoutMedia(original, 'b').thumbnail).toBe('a');
+    expect(withoutMedia({ media: [media('video', 'one'), media('video', 'two')], thumbnail: null }, 'one').thumbnail).toBeNull();
+  });
+
+  it('clears media and thumbnail when the only picture is removed', () => {
+    expect(withoutMedia({ media: [media('image', 'a')], thumbnail: 'a' }, 'a')).toEqual({ media: [], thumbnail: null });
   });
 });
