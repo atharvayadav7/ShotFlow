@@ -384,7 +384,7 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
                 />
 
                 {/* Media gallery */}
-                {shot.media.length > 1 && (
+                {shot.media.length > 0 && (
                   <div className="grid grid-cols-3 gap-1">
                     {shot.media.map((m) => (
                       <div key={m.id} className="relative aspect-video bg-void-elevated rounded overflow-hidden group/media">
