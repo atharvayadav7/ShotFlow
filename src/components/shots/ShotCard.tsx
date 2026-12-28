@@ -13,6 +13,7 @@ import { playSound } from '../../utils/sound';
 import { cn } from '../../utils/cn';
 import { readMediaFiles } from '../../utils/media';
 import { toast } from 'sonner';
+import { TagsInput } from './TagsInput';
 
 const SHOT_TYPES: ShotType[] = [
   "Extreme Wide", "Wide", "Medium Wide", "Medium",
@@ -375,13 +376,7 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
                 />
 
                 {/* Tags */}
-                <input
-                  value={shot.tags.join(', ')}
-                  onChange={(e) => updateShot(shot.id, { tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) })}
-                  className="void-input text-[10px] py-1 px-2 w-full"
-                  placeholder="Tags (comma-separated)"
-                  title="Tags"
-                />
+                <TagsInput tags={shot.tags} onChange={(tags) => updateShot(shot.id, { tags })} />
 
                 {/* Media gallery */}
                 {shot.media.length > 1 && (
