@@ -3,14 +3,10 @@ import * as htmlToImage from 'html-to-image';
 import { saveAs } from 'file-saver';
 import { db } from '../db/db';
 import { shotsToCsv, stripHtml } from './csv';
+import { safeName } from './fileName';
 import { parseProjectFile } from './projectFile';
 import type { Project } from '../types';
 import { toast } from 'sonner';
-
-// ─── Filename sanitizer ─────────────────────────────────────────────────────
-
-const safeName = (name: string) =>
-  name.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'shotflow_export';
 
 const dateStamp = () => {
   const d = new Date();
