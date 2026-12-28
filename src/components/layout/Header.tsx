@@ -5,6 +5,7 @@ import {
   FileJson, FileText, Image as ImageIcon, Table, Upload, X, Sun, Moon
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { shortcutLabel } from '../../utils/shortcutLabel';
 import { useProjectStore } from '../../store/projectStore';
 import { useUIStore } from '../../store/uiStore';
 import { exportToJSON, exportToPDF, exportToImage, exportToCSV, importFromJSON } from '../../utils/exportUtils';
@@ -148,12 +149,12 @@ export const Header = () => {
         </div>
 
         {/* Search */}
-        <button onClick={() => setCommandPalette(true)} className="void-button p-2" title="Search (⌘K)">
+        <button onClick={() => setCommandPalette(true)} className="void-button p-2" title={`Search (${shortcutLabel('K')})`}>
           <Search size={14} />
         </button>
 
         {/* Save */}
-        <button onClick={handleSave} className="void-button p-2" title="Save version (⌘S)">
+        <button onClick={handleSave} className="void-button p-2" title={`Save version (${shortcutLabel('S')})`}>
           <Save size={14} />
         </button>
 
@@ -210,7 +211,7 @@ export const Header = () => {
               >
                 <h4 className="void-label text-[10px] mb-3">Version History</h4>
                 {versions.length === 0 ? (
-                  <p className="text-void-text-muted text-xs py-4 text-center">No saved versions yet. Save one with ⌘S.</p>
+                  <p className="text-void-text-muted text-xs py-4 text-center">No saved versions yet. Save one with {shortcutLabel('S')}.</p>
                 ) : (
                   versions.map((v) => (
                     <div key={v.id} className="flex items-center justify-between py-2 border-b border-void-border last:border-0">
@@ -242,7 +243,7 @@ export const Header = () => {
             setPresentationMode(true);
           }}
           className="void-button void-button-accent p-2"
-          title="Present (⌘P)"
+          title={`Present (${shortcutLabel('P')})`}
         >
           <Play size={14} />
         </button>
