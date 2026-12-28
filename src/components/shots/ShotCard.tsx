@@ -13,6 +13,7 @@ import { playSound } from '../../utils/sound';
 import { cn } from '../../utils/cn';
 import { readMediaFiles } from '../../utils/media';
 import { toast } from 'sonner';
+import { DurationInput } from './DurationInput';
 
 const SHOT_TYPES: ShotType[] = [
   "Extreme Wide", "Wide", "Medium Wide", "Medium",
@@ -244,16 +245,10 @@ export const ShotCard = memo(({ shot, isSelected, onOpen, aspectRatio = '16:9' }
             className="text-sm font-medium bg-transparent outline-none text-void-text flex-1 min-w-0 truncate"
             placeholder="Shot title"
           />
-          <input
-            type="number"
+          <DurationInput
             value={shot.duration}
-            onChange={(e) => {
-              const dur = Math.max(0.5, Number(e.target.value));
-              updateShot(shot.id, { duration: dur });
-            }}
+            onCommit={(duration) => updateShot(shot.id, { duration })}
             className="void-timecode text-[11px] w-12 text-right bg-transparent outline-none"
-            min={0.5}
-            step={0.5}
             title="Duration (seconds)"
           />
           <span className="void-timecode text-[10px] text-void-text-muted">s</span>
