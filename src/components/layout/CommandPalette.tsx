@@ -5,6 +5,7 @@ import {
   Search, Plus, Play, FileJson, FileText, Image as ImageIcon,
   Table, Film, ArrowRight
 } from 'lucide-react';
+import { shortcutLabel } from '../../utils/shortcutLabel';
 import { useProjectStore } from '../../store/projectStore';
 import { useUIStore } from '../../store/uiStore';
 import { exportToJSON, exportToPDF, exportToImage, exportToCSV } from '../../utils/exportUtils';
@@ -48,7 +49,7 @@ const Palette = () => {
         id: 'add-shot', label: 'Add Shot', category: 'Actions',
         icon: <Plus size={14} />,
         action: () => { addShot(activeProjectId); setCommandPalette(false); },
-        shortcut: '⌘N',
+        shortcut: shortcutLabel('N'),
       });
       items.push({
         id: 'present', label: 'Enter Presentation Mode', category: 'Actions',
@@ -58,7 +59,7 @@ const Palette = () => {
           else toast.error('Add shots before presenting');
           setCommandPalette(false);
         },
-        shortcut: '⌘P',
+        shortcut: shortcutLabel('P'),
       });
     }
 
@@ -73,7 +74,7 @@ const Palette = () => {
         id: 'export-pdf', label: 'Export PDF', category: 'Export',
         icon: <FileText size={14} />,
         action: () => { exportToPDF(project); setCommandPalette(false); },
-        shortcut: '⌘E',
+        shortcut: shortcutLabel('E'),
       });
       items.push({
         id: 'export-png', label: 'Export Board PNG', category: 'Export',
