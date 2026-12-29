@@ -95,8 +95,8 @@ const Palette = () => {
       items.push({ id: 'view-timeline', label: 'Timeline View', category: 'Views', icon: <Film size={14} />, action: () => { setViewMode('timeline'); setCommandPalette(false); }, shortcut: 'T' });
     }
 
-    // Recent shots
-    projectShots.slice(0, 5).forEach((shot) => {
+    // The first five while the field is empty, all of them once something is typed
+    (query ? projectShots : projectShots.slice(0, 5)).forEach((shot) => {
       items.push({
         id: `shot-${shot.id}`,
         label: `${shot.title} — Shot #${shot.order + 1}`,
@@ -107,7 +107,7 @@ const Palette = () => {
     });
 
     // Projects
-    projects.slice(0, 5).forEach((p) => {
+    (query ? projects : projects.slice(0, 5)).forEach((p) => {
       items.push({
         id: `project-${p.id}`,
         label: p.title,
@@ -118,7 +118,7 @@ const Palette = () => {
     });
 
     return items;
-  }, [activeProjectId, project, projectShots, projects, addShot, setCommandPalette, setPresentationMode, setViewMode, setActiveShot, setActiveProject]);
+  }, [query, activeProjectId, project, projectShots, projects, addShot, setCommandPalette, setPresentationMode, setViewMode, setActiveShot, setActiveProject]);
 
   const filtered = query
     ? commands.filter((c) => c.label.toLowerCase().includes(query.toLowerCase()))
