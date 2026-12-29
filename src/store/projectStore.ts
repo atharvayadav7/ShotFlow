@@ -6,6 +6,13 @@ import { withMedia } from '../utils/media';
 import { DEFAULT_PROJECT_SETTINGS, DEFAULT_SHOT } from '../types';
 import { toFrames } from '../utils/frames';
 
+/** Marks a project as changed now, in the database. The result does the same for the loaded list. */
+const touchProject = async (projectId: string) => {
+  const updatedAt = Date.now();
+  await db.projects.update(projectId, { updatedAt });
+  return (projects: Project[]) => projects.map((p) => (p.id === projectId ? { ...p, updatedAt } : p));
+};
+
 // ─── Project Store ──────────────────────────────────────────────────────────
 
 interface ProjectStore {
@@ -166,20 +173,22 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
       updatedAt: now,
     };
     await db.shots.add(shot);
-    await db.projects.update(projectId, { updatedAt: now });
-    set((s) => ({ shots: [...s.shots, shot] }));
+    const touched = await touchProject(projectId);
+    set((s) => ({ shots: [...s.shots, shot], projects: touched(s.projects) }));
     return id;
   },
 
   updateShot: async (shotId, updates) => {
     const patched = { ...updates, updatedAt: Date.now() };
+    const { shots, projects } = get();
+    const projectId = shots.find((s) => s.id === shotId)?.projectId;
     if (updates.duration !== undefined) {
-      const { shots, projects } = get();
-      const projectId = shots.find((s) => s.id === shotId)?.projectId;
       patched.durationFrames = toFrames(updates.duration, projects.find((p) => p.id === projectId)?.fps ?? 24);
     }
     await db.shots.update(shotId, patched);
+    const touched = projectId ? await touchProject(projectId) : (list: Project[]) => list;
     set((s) => ({
+      projects: touched(s.projects),
       shots: s.shots.map((sh) => (sh.id === shotId ? { ...sh, ...patched } : sh)),
     }));
   },
@@ -202,7 +211,9 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
       await db.shots.update(remaining[i].id, { order: i });
       remaining[i].order = i;
     }
+    const touched = await touchProject(shot.projectId);
     set((s) => ({
+      projects: touched(s.projects),
       shots: s.shots.filter((sh) => sh.id !== shotId).map((sh) =>
         sh.projectId === shot.projectId
           ? { ...sh, order: remaining.find((r) => r.id === sh.id)?.order ?? sh.order }
@@ -233,7 +244,9 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
       await db.shots.update(allShots[i].id, { order: i });
       allShots[i].order = i;
     }
+    const touched = await touchProject(src.projectId);
     set((s) => ({
+      projects: touched(s.projects),
       shots: [...s.shots.filter((sh) => sh.projectId !== src.projectId), ...allShots],
     }));
     return id;
@@ -250,7 +263,9 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
       await db.shots.update(projectShots[i].id, { order: i });
       projectShots[i].order = i;
     }
+    const touched = await touchProject(projectId);
     set((s) => ({
+      projects: touched(s.projects),
       shots: [...s.shots.filter((sh) => sh.projectId !== projectId), ...projectShots],
     }));
   },
